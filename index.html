@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TB DEV • Official Website</title>
+<link rel="icon" href="logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#000;--line:rgba(255,255,255,.18);--stroke-soft:rgba(255,255,255,.08);
+ --tx:#fff;--mut:rgba(255,255,255,.66);--dim:rgba(255,255,255,.42);
+ --grad:linear-gradient(135deg,#fff 0%,#d9d9d9 50%,#9a9a9a 100%);
+ --sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+ --mono:'JetBrains Mono',ui-monospace,monospace;
+ --xl:28px;--lg:22px;--md:16px;--sm:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{min-height:100vh;overflow-x:hidden;background:var(--bg);color:var(--tx);font:16px/1.7 var(--sans)}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,nav b,.btn{font-family:var(--sans)}
+ .storm-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#000}
+.storm-bg video{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;opacity:.72;filter:grayscale(1) contrast(1.12)}
+.storm-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.58),rgba(0,0,0,.72))}
+.wrap{max-width:1040px;margin:auto;padding:0 20px;position:relative;z-index:1}
+nav{position:sticky;top:0;z-index:5;background:rgba(0,0,0,.76);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:12px;padding-block:10px}
+nav img{width:48px;height:42px;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+nav b{font-weight:800;letter-spacing:2.4px;text-transform:uppercase}
+nav div{margin-left:auto;display:flex;gap:18px;color:var(--mut);font-size:.9rem}
+nav a:hover{color:#fff}
+header{padding:68px 0 58px;position:relative;z-index:1;background:radial-gradient(ellipse at 78% 40%,rgba(255,255,255,.09),transparent 48%)}
+header .wrap{display:flex;flex-wrap:wrap-reverse;align-items:center;justify-content:space-between;gap:30px}
+header .wrap>div{flex:1 1 320px}
+h1{font-size:clamp(2.4rem,11vw,4.4rem);font-weight:900;line-height:1.05;letter-spacing:-1.5px}
+h1 em,.brand-gradient{font-style:normal;background:linear-gradient(100deg,#fff 30%,#8e8e96 60%,#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+header p{color:var(--mut);margin:18px 0 24px;max-width:580px}
+header img{width:min(100%,340px);mix-blend-mode:screen;margin:auto;border-radius:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fff,#cfcfcf);border:1px solid rgba(255,255,255,.8);color:#000;font-size:14px;font-weight:800;letter-spacing:1px;padding:11px 22px;border-radius:999px;cursor:pointer;text-align:center;box-shadow:0 10px 30px -10px rgba(255,255,255,.35),inset 0 1px 0 #fff;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn.line{background:rgba(255,255,255,.055);border:1px solid var(--line);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+section{padding:48px 0 10px;position:relative;z-index:1}
+h2{font-size:clamp(1.8rem,6vw,2.7rem);font-weight:850;letter-spacing:-.8px;color:#fff}
+section p{color:var(--mut);margin:8px 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:18px}
+.card,.glass{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.035));backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);border-top-color:rgba(255,255,255,.32);border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18)}
+.card{padding:20px 12px 14px;text-align:center;transition:transform .22s,border-color .22s}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.38)}
+.card i{display:block;font-style:normal;font-size:42px;margin:12px 0 16px;filter:none}
+.card h3{font-size:1.02rem;font-weight:750}
+.card .btn{width:100%;margin-top:12px}
+.version-modal{position:relative;padding:18px 16px 20px;width:min(94%,460px);max-height:82vh;overflow-y:auto;text-align:left;color:#fff;background:linear-gradient(160deg,#1a1a1a,#000);border:1px solid var(--line);border-top-color:rgba(255,255,255,.32);border-radius:24px;box-shadow:0 20px 70px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.14)}
+.version-modal::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(5px)}
+.version-head{display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:18px}
+.version-head h3{font-size:1.35rem;letter-spacing:3px;text-align:center}
+.version-close{position:absolute;right:0;top:-5px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff;font-size:23px;cursor:pointer}
+.version-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;margin:10px 0;border:1px solid var(--line);border-radius:18px;background:linear-gradient(110deg,rgba(255,255,255,.10),rgba(255,255,255,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.version-info{min-width:0}
+.version-info strong{display:block;font-size:15px;line-height:1.35}
+.version-info small{display:block;color:var(--mut);font-size:12px;margin-top:4px}
+.version-item .btn{flex:0 0 auto;margin:0;padding:9px 16px;background:linear-gradient(180deg,#fff,#cfcfcf);color:#000;border-color:rgba(255,255,255,.8);box-shadow:0 5px 18px rgba(255,255,255,.18)}
+footer{position:relative;z-index:1;text-align:center;color:var(--dim);padding:50px 20px 30px}
+dialog{margin:auto;background:linear-gradient(160deg,#202020,#080808);color:#fff;border:1px solid var(--line);border-top-color:rgba(255,255,255,.32);border-radius:26px;padding:28px;width:min(92%,400px);text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.12)}
+dialog::backdrop{background:rgba(0,0,0,.82);backdrop-filter:blur(8px)}
+dialog .btn{margin:14px 4px 0}
+button:focus-visible,a:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(max-width:560px){nav .wrap{flex-wrap:wrap}nav div{width:100%;margin:4px 0 0;justify-content:space-between;gap:10px;font-size:.82rem}header{padding:48px 0 38px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{padding:16px 10px 12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="storm-bg" aria-hidden="true"><video autoplay muted loop playsinline preload="auto"><source src="lightning-background.mp4" type="video/mp4"></video><div class="storm-shade"></div></div>
+<nav><div class="wrap" style="margin-inline:auto;width:100%"><img src="logo.jpg" alt="TB DEV logo"><b>TB DEV</b><div><a href="#home">Home</a><a href="#tools">Tools</a><a href="#pc">PC Tools</a></div></div></nav>
+<header id="home"><div class="wrap">
+  <div>
+    <h1>TB <em>DEV</em></h1>
+    <p>Developer ও video creator। Website, APK, bot আর API key নিয়ে সব resource এক জায়গায়।</p>
+    <a class="btn" href="https://t.me/YOUR_USERNAME">Telegram Channel</a>
+    <a class="btn line" href="#pc">PC Tools</a>
+  </div>
+  <div><img src="logo.jpg" alt=""></div>
+</div></header>
+<main class="wrap">
+<section id="tools"><h2>Mobile ও PC</h2><p>আগে video guide দেখুন, তারপর মূল file download করুন।</p><div class="grid" id="g1"></div></section>
+<section id="pc"><h2>PC Tools</h2><p>Computer এর জন্য free tools।</p><div class="grid" id="g2"></div></section>
+</main>
+<footer>© 2026 TB DEV</footer>
+<dialog id="d"><h3 id="dt"></h3><a class="btn" id="dv">Video দেখুন</a><a class="btn" id="dl">Download</a><br><button class="btn line" onclick="d.close()">বন্ধ করুন</button></dialog>
+<dialog id="versions" class="version-modal">
+  <div class="version-head"><h3>VERSION</h3><button class="version-close" type="button" onclick="versions.close()" aria-label="Close">×</button></div>
+  <div class="version-item">
+    <div class="version-info"><strong>Version A</strong><small>FREE CALCULATOR WEBSITE</small></div>
+    <button class="btn" type="button" onclick="openVersionA()">VIEW ⦿</button>
+  </div>
+</dialog>
+<dialog id="parts" class="version-modal">
+  <div class="version-head"><h3>PART</h3><button class="version-close" type="button" onclick="parts.close()" aria-label="Close">×</button></div>
+  <div class="version-item">
+    <div class="version-info"><strong>FREE CALCULATOR WEBSITE</strong></div>
+    <button class="btn" type="button" onclick="openPartA()">VIEW ⦿</button>
+  </div>
+</dialog>
+<dialog id="join"><h3>Join Community</h3><p>প্রজেক্টে সমস্যা হলে আমাদের Telegram community তে জয়েন করুন।</p><a class="btn" href="https://t.me/YOUR_USERNAME">Telegram</a><a class="btn" href="https://youtube.com/@YOUR_CHANNEL">YouTube</a><br><button class="btn line" onclick="join.close()">বন্ধ করুন</button></dialog>
+<script>
+// প্রতিটি লাইন: [আইকন, নাম, video link, download link]
+const tools=[
+['🌐','Free Website','#','#'],
+['📦','APK Building','#','#'],
+['🤖','Bot Making','#','#'],
+['🛠️','Custom APK','#','#'],
+['🐙','GitHub Project','#','#'],
+['🔒','Security','#','#'],
+['🔑','API Key','#','#'],
+['⭐','Review Project','#','#']];
+const pcTools=[['🖥️','PC Tools','#','#']];
+function draw(list,id){
+  list.forEach(([icon,name,video,file])=>{
+    const c=document.createElement('div');c.className='card';
+    c.innerHTML=`<h3>${name}</h3><i>${icon}</i>`;
+    c.innerHTML+=`<button class="btn" type="button">View</button>`;
+    c.querySelector('button').onclick=()=>{
+      if(name==='Free Website'){
+        versions.showModal();
+        return;
+      }
+      dt.textContent=name;dl.textContent='Download';dl.removeAttribute('download');
+      dv.href=video;dl.href=file;d.showModal()
+    };
+    document.getElementById(id).append(c);
+  });
+}
+function openVersionA(){
+  versions.close();
+  parts.showModal();
+}
+function openPartA(){
+  parts.close();
+  dt.textContent='FREE CALCULATOR WEBSITE';
+  dl.textContent='Download HTML';
+  dv.href='#';
+  dl.href='Scientific_Calculator.html';dl.setAttribute('download','Scientific_Calculator.html');
+  d.showModal();
+}
+draw(tools,'g1');draw(pcTools,'g2');
+join.showModal();
+</script>
+</body>
+</html>

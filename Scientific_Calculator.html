@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Scientific Calculator</title>
+<meta name="claude:search" content="A scientific calculator with trigonometry, logarithms, powers, roots and factorials, plus degree and radian modes and keyboard input. Pure black monochrome glass design with floating glossy spheres. Also known as a sci calc.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--line:rgba(255,255,255,.18);--stroke-soft:rgba(255,255,255,.08);--tx:#fff;--mut:rgba(255,255,255,.66);--dim:rgba(255,255,255,.42);
+--grad:linear-gradient(135deg,#fff 0%,#d9d9d9 50%,#9a9a9a 100%);
+--sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+--r-xl:28px;--r-lg:22px;--r-md:16px;--r-sm:12px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#000;color:var(--tx);font-family:var(--sans);min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sphere{position:absolute;border-radius:50%;background:linear-gradient(145deg,#fff,#55555c 55%,#0c0c0e);-webkit-mask-image:radial-gradient(closest-side,#000 76%,transparent);mask-image:radial-gradient(closest-side,#000 76%,transparent);animation:float 16s ease-in-out infinite alternate}
+.s1{width:300px;height:300px;top:20px;left:-90px;opacity:.55;animation-duration:14s}
+.s2{width:260px;height:260px;top:42%;right:-90px;opacity:.45;animation-duration:18s}
+.s3{width:320px;height:320px;bottom:-130px;left:12%;opacity:.4;animation-duration:20s}
+@keyframes float{from{transform:translateY(-24px)}to{transform:translateY(24px)}}
+header,main{position:relative;z-index:2}
+header{padding:22px 20px 0;max-width:460px;margin:0 auto}
+.brand{text-transform:uppercase;letter-spacing:2.4px;font-weight:800;font-size:.8rem;color:var(--mut)}
+.brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+main{max-width:460px;margin:0 auto;padding:10px 16px 40px}
+.hero h1{font-size:clamp(2.4rem,11vw,3.6rem);font-weight:900;line-height:1.05;letter-spacing:-1.5px;margin:14px 4px 18px}
+.hero h1 em{font-style:normal;display:block;background:linear-gradient(100deg,#fff 30%,#8e8e96 60%,#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{from{background-position:0 0}to{background-position:200% 0}}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.035));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border:1px solid var(--line);border-top-color:rgba(255,255,255,.32);border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);position:relative;z-index:2}
+.calc{padding:16px}
+.screen{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 16px;min-height:112px;display:flex;flex-direction:column;justify-content:space-between;text-align:right}
+.top{display:flex;justify-content:space-between;align-items:center}
+.mode{font:600 .7rem var(--mono);letter-spacing:1.4px;text-transform:uppercase;color:var(--mut);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.mode:hover{border-color:#fff;color:#fff}
+.mem{font:.7rem var(--mono);letter-spacing:1.4px;color:var(--dim);text-transform:uppercase}
+.expr{font:500 1rem var(--mono);color:var(--mut);word-break:break-all;margin-top:8px;min-height:1.4em}
+.res{font:600 2.2rem var(--mono);word-break:break-all;line-height:1.2;max-height:2.6em;overflow:hidden}
+.res.err{color:var(--mut);font-size:1.3rem}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px}
+.pad button{height:52px;border-radius:var(--r-sm);border:1px solid var(--stroke-soft);border-top-color:rgba(255,255,255,.2);background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));color:var(--tx);font:600 1rem var(--mono);cursor:pointer;transition:transform .08s,border-color .15s,background .15s}
+.pad button:hover{border-color:rgba(255,255,255,.55)}
+.pad button:active{transform:scale(.95)}
+.pad button:focus-visible{outline:none;border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.14)}
+.pad .fn{font-size:.82rem;color:var(--mut);background:rgba(0,0,0,.35)}
+.pad .op{background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.07));font-weight:800}
+.pad .num{font-weight:700;font-size:1.1rem}
+.pad .go-btn{background:linear-gradient(180deg,#fff,#cfcfcf);color:#000;font-weight:800;letter-spacing:1px;border:0;box-shadow:0 10px 30px -10px rgba(255,255,255,.35),inset 0 1px 0 #fff}
+.pad .go-btn:hover{filter:brightness(1.06)}
+.hint{color:var(--dim);font-size:.72rem;text-align:center;margin:14px 0 0;letter-spacing:.4px}
+@media(max-width:380px){.pad{gap:6px}.pad button{height:46px}.res{font-size:1.8rem}}
+@media(prefers-reduced-motion:reduce){.sphere,.hero h1 em{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg"><div class="sphere s1"></div><div class="sphere s2"></div><div class="sphere s3"></div></div>
+<header><div class="brand">Scientific <b>Calc</b></div></header>
+<main>
+<section class="hero"><h1>Scientific<em>Calculator</em></h1></section>
+<section class="glass calc">
+<div class="screen">
+<div class="top"><button class="mode" id="mode" type="button">DEG</button><span class="mem" id="mem"></span></div>
+<div><div class="expr" id="expr"></div><div class="res" id="res">0</div></div>
+</div>
+<div class="pad" id="pad"></div>
+<p class="hint">Keyboard works: digits, + − * / ^ ( ) ! %, Enter, Backspace, Esc</p>
+</section>
+</main>
+<script>
+(function(){
+var keys=[
+['2nd','fn'],['sin','fn','sin('],['cos','fn','cos('],['tan','fn','tan('],['AC','fn','AC'],
+['x²','fn','^2'],['asin','fn','asin('],['acos','fn','acos('],['atan','fn','atan('],['DEL','fn','DEL'],
+['√','fn','√('],['log','fn','log('],['ln','fn','ln('],['xʸ','fn','^'],['n!','fn','!'],
+['π','fn','π'],['e','fn','e'],['(','fn','('],[')','fn',')'],['%','fn','%'],
+['7','num'],['8','num'],['9','num'],['÷','op','÷'],['1/x','fn','1/('],
+['4','num'],['5','num'],['6','num'],['×','op','×'],['Ans','fn','Ans'],
+['1','num'],['2','num'],['3','num'],['−','op','-'],['EXP','fn','E'],
+['0','num'],['.','num'],['±','fn','NEG'],['+','op','+'],['=','go-btn','=']
+];
+keys.splice(0,1); // remove placeholder 2nd
+keys.unshift(['MC','fn','MC']);
+var pad=document.getElementById('pad'),exprEl=document.getElementById('expr'),resEl=document.getElementById('res'),modeEl=document.getElementById('mode'),memEl=document.getElementById('mem');
+var expr='',ans=0,deg=true,mem=0,justEval=false;
+keys.forEach(function(k){
+ var b=document.createElement('button');b.type='button';b.textContent=k[0];
+ b.className=k[1];b.setAttribute('data-v',k[2]||k[0]);
+ b.setAttribute('aria-label',k[0]);
+ pad.appendChild(b);
+});
+pad.addEventListener('click',function(e){var b=e.target.closest('button');if(b)press(b.getAttribute('data-v'));});
+modeEl.addEventListener('click',function(){deg=!deg;modeEl.textContent=deg?'DEG':'RAD';live();});
+
+function show(){exprEl.textContent=expr;}
+function fmt(n){
+ if(!isFinite(n))throw new Error('Math error');
+ if(Math.abs(n)<1e-12)n=0;
+ var s=parseFloat(n.toPrecision(12));
+ var a=Math.abs(s);
+ if(a!==0&&(a>=1e15||a<1e-9))return s.toExponential(6).replace(/\.?0+e/,'e').replace('e+','e');
+ return String(s);
+}
+function press(v){
+ var isOp=['+','-','×','÷','^'].indexOf(v)>-1;
+ if(v==='AC'){expr='';resEl.textContent='0';resEl.className='res';show();justEval=false;return;}
+ if(v==='DEL'){expr=expr.replace(/(asin\(|acos\(|atan\(|sin\(|cos\(|tan\(|log\(|ln\(|√\(|Ans|.)$/,'');justEval=false;show();live();return;}
+ if(v==='='){evaluate(true);return;}
+ if(v==='MC'){mem=0;memEl.textContent='';return;}
+ if(v==='NEG'){expr=expr?'-('+expr+')':'-';show();live();return;}
+ if(justEval){if(isOp||v==='!'||v==='%')expr='Ans';else expr='';justEval=false;}
+ if(v==='E'){v='×10^';}
+ expr+=v;show();live();
+}
+function live(){
+ if(!expr){resEl.textContent='0';resEl.className='res';return;}
+ try{var r=calc(expr);resEl.textContent=fmt(r);resEl.className='res';}catch(err){/* keep last */}
+}
+function evaluate(final){
+ if(!expr)return;
+ try{var r=calc(expr);ans=r;resEl.textContent=fmt(r);resEl.className='res';
+  if(final){exprEl.textContent=expr+' =';expr=fmt(r);justEval=true;mem=r;memEl.textContent='Ans saved';}
+ }catch(err){resEl.textContent=err.message||'Error';resEl.className='res err';}
+}
+
+function fact(n){
+ if(n<0||Math.floor(n)!==n)throw new Error('Math error');
+ if(n>170)throw new Error('Overflow');
+ var r=1;for(var i=2;i<=n;i++)r*=i;return r;
+}
+function calc(src){
+ var s=src.replace(/\s+/g,'');
+ var open=(s.match(/\(/g)||[]).length-(s.match(/\)/g)||[]).length;
+ while(open-->0)s+=')';
+ var i=0;
+ function peek(){return s[i];}
+ function starts(t){return s.substr(i,t.length)===t;}
+ function num(){
+  var m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));
+  if(!m)throw new Error('Syntax error');
+  i+=m[0].length;return parseFloat(m[0]);
+ }
+ var fns={asin:function(x){if(Math.abs(x)>1)throw new Error('Math error');return fromRad(Math.asin(x));},
+  acos:function(x){if(Math.abs(x)>1)throw new Error('Math error');return fromRad(Math.acos(x));},
+  atan:function(x){return fromRad(Math.atan(x));},
+  sin:function(x){return roundT(Math.sin(toRad(x)));},
+  cos:function(x){return roundT(Math.cos(toRad(x)));},
+  tan:function(x){
+   if(deg&&Math.abs(((x%180)+180)%180-90)<1e-9)throw new Error('Undefined');
+   return roundT(Math.tan(toRad(x)));},
+  log:function(x){if(x<=0)throw new Error('Math error');return Math.log10(x);},
+  ln:function(x){if(x<=0)throw new Error('Math error');return Math.log(x);},
+  '√':function(x){if(x<0)throw new Error('Math error');return Math.sqrt(x);}};
+ function toRad(x){return deg?x*Math.PI/180:x;}
+ function fromRad(x){return deg?x*180/Math.PI:x;}
+ function roundT(x){return Math.abs(x)<1e-14?0:x;}
+ function expr_(){
+  var v=term();
+  while(peek()==='+'||peek()==='-'){var o=s[i++];var r=term();v=o==='+'?v+r:v-r;}
+  return v;
+ }
+ function startsOperand(){
+  var c=peek();
+  return c==='('||c==='π'||c==='e'||c==='√'||/[a-zA-Z]/.test(c||'')&&!starts('E')||/[\d.]/.test(c||'');
+ }
+ function term(){
+  var v=unary();
+  for(;;){
+   var c=peek();
+   if(c==='×'||c==='*'){i++;v*=unary();}
+   else if(c==='÷'||c==='/'){i++;var d=unary();if(d===0)throw new Error('Divide by zero');v/=d;}
+   else if(c!==undefined&&c!==')'&&c!=='+'&&c!=='-'&&startsOperand()){v*=unary();}
+   else break;
+  }
+  return v;
+ }
+ function unary(){
+  if(peek()==='-'){i++;return -unary();}
+  if(peek()==='+'){i++;return unary();}
+  return power();
+ }
+ function power(){
+  var b=postfix();
+  if(peek()==='^'){i++;var e=unary();var r=Math.pow(b,e);if(isNaN(r))throw new Error('Math error');return r;}
+  return b;
+ }
+ function postfix(){
+  var v=primary();
+  for(;;){
+   if(peek()==='!'){i++;v=fact(v);}
+   else if(peek()==='%'){i++;v=v/100;}
+   else break;
+  }
+  return v;
+ }
+ function primary(){
+  var c=peek();
+  if(c==='('){i++;var v=expr_();if(peek()!==')')throw new Error('Syntax error');i++;return v;}
+  if(c==='π'){i++;return Math.PI;}
+  if(starts('Ans')){i+=3;return ans;}
+  if(c==='e'){i++;return Math.E;}
+  if(c==='√'){i++;var a=peek()==='('?primary():postfix();return fns['√'](a);}
+  var m=/^(asin|acos|atan|sin|cos|tan|log|ln)/.exec(s.slice(i));
+  if(m){i+=m[1].length;if(peek()!=='(')throw new Error('Syntax error');var arg=primary();return fns[m[1]](arg);}
+  return num();
+ }
+ if(!s)return 0;
+ var out=expr_();
+ if(i<s.length)throw new Error('Syntax error');
+ return out;
+}
+
+document.addEventListener('keydown',function(e){
+ if(e.ctrlKey||e.metaKey||e.altKey)return;
+ var k=e.key;
+ if(/^[0-9.]$/.test(k)||'+-()!%^'.indexOf(k)>-1&&k.length===1){press(k);e.preventDefault();}
+ else if(k==='*'){press('×');e.preventDefault();}
+ else if(k==='/'){press('÷');e.preventDefault();}
+ else if(k==='Enter'||k==='='){press('=');e.preventDefault();}
+ else if(k==='Backspace'){press('DEL');e.preventDefault();}
+ else if(k==='Escape'){press('AC');}
+ else if(k==='p'){press('π');}
+});
+})();
+</script>
+</body>
+</html>
